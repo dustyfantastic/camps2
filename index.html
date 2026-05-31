@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Camp Aggregator Prototype</title>
+    <style>
+        /* Basic page setup */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* The 3-column layout grid */
+        .app-container {
+            display: grid;
+            grid-template-columns: 280px 1fr 180px;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Column 1: Filters Card */
+        .filters-sidebar {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .filter-group {
+            margin-bottom: 15px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .filter-group input[type="date"], .filter-group select, .filter-group input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        /* Price Slider Styling */
+        .price-slider-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-display {
+            font-weight: bold;
+            color: #0070f3;
+            margin-left: 5px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+            margin-top: 8px;
+        }
+
+        /* The slider handle slider dot */
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #0070f3;
+            cursor: pointer;
+        }
+
+        .search-btn {
+            width: 100%;
+            background-color: #0070f3;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* Column 2: Results Cards */
+        .main-feed h2 {
+            margin-top: 0;
+            color: #222;
+        }
+
+        .camp-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .sport-tag {
+            background-color: #e1f5fe;
+            color: #0288d1;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .camp-title {
+            margin: 8px 0;
+            color: #111;
+        }
+
+        .camp-details {
+            margin: 4px 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .action-section {
+            text-align: right;
+        }
+
+        .price-tag {
+            display: block;
+            font-size: 24px;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        /* The Deep Link Button to go to the external site */
+        .register-btn {
+            display: inline-block;
+            background-color: #ff9800;
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .register-btn:hover {
+            background-color: #e65100;
+        }
+
+        /* Column 3: AdSense Sidebar Wrapper */
+        .adsense-sidebar {
+            background-color: #eaeaea;
+            border: 2px dashed #bbb;
+            border-radius: 8px;
+            min-height: 600px;
+            padding: 10px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .ad-label {
+            font-size: 11px;
+            color: #777;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="filters-sidebar">
+            <h3>Find Camps</h3>
+            <div class="filter-group">
+                <label>Sport</label>
+                <select>
+                    <option>Soccer</option>
+                    <option>Basketball</option>
+                    <option>Hockey</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>From Date</label>
+                <input type="date" value="2026-07-06">
+            </div>
+            <div class="filter-group">
+                <label>To Date</label>
+                <input type="date" value="2026-07-10">
+            </div>
+            <div class="filter-group">
+                <label>Participant Age</label>
+                <input type="number" value="9">
+            </div>
+            
+            <div class="filter-group price-slider-container">
+                <label>Max Price: <span id="priceValue" class="price-display">$450</span></label>
+                <input type="range" min="100" max="1000" value="450" step="10" class="slider" id="priceRange">
+            </div>
+
+            <button class="search-btn">Search Available</button>
+        </aside>
+
+        <main class="main-feed">
+            <h2>Search Results</h2>
+
+            <div class="camp-card">
+                <div>
+                    <span class="sport-tag">Soccer</span>
+                    <h3 class="camp-title">uOttawa Varsity Competitive Soccer Camp</h3>
+                    <p class="camp-details">📅 July 6, 2026 to July 10, 2026</p>
+                    <p class="camp-details">👥 Intended Ages: 7 - 11 years old</p>
+                    <p class="camp-details">📍 Matt Anthony Field, Ottawa</p>
+                </div>
+                <div class="action-section">
+                    <span class="price-tag">$425.00</span>
+                    <a href="https://www.uottawa.ca/campus-life/recreation/camps/soccer" target="_blank" rel="noopener noreferrer" class="register-btn">
+                        View & Register ↗
+                    </a>
+                </div>
+            </div>
+
+            <div class="camp-card">
+                <div>
+                    <span class="sport-tag">Soccer</span>
+                    <h3 class="camp-title">Carleton Ravens Junior Soccer League</h3>
+                    <p class="camp-details">📅 July 6, 2026 to July 10, 2026</p>
+                    <p class="camp-details">👥 Intended Ages: 6 - 14 years old</p>
+                    <p class="camp-details">📍 Ravens Field, Ottawa</p>
+                </div>
+                <div class="action-section">
+                    <span class="price-tag">$395.00</span>
+                    <a href="https://athletics.carleton.ca/" target="_blank" rel="noopener noreferrer" class="register-btn">
+                        View & Register ↗
+                    </a>
+                </div>
+            </div>
+
+        </main>
+
+        <aside class="adsense-sidebar">
+            <div class="ad-label">SPONSORED ADVERTISEMENT</div>
+            <div style="color: #888; margin-top: 200px; font-size: 14px;">
+                [ Google AdSense ]<br>Wide Skyscraper Block<br>(160 x 600)
+            </div>
+        </aside>
+
+    </div>
+
+    <script>
+        var slider = document.getElementById("priceRange");
+        var output = document.getElementById("priceValue");
+        
+        // Update the current slider value text each time you drag the slider handle
+        slider.oninput = function() {
+            output.innerHTML = "$" + this.value;
+        }
+    </script>
+
+</body>
+</html>
